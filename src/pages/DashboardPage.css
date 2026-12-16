@@ -1,0 +1,108 @@
+.dash__grid {
+  display: grid;
+  gap: var(--gap-sections);
+}
+
+.dash__listing {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.dash__listing-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.dash__listing-head img {
+  width: var(--hero-icon);
+  height: calc(var(--hero-icon) * 0.7);
+  object-fit: cover;
+  border-radius: var(--radius-input);
+}
+
+.dash__listing-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.dash__next {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--touch-target);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-small-button);
+  border-inline-end: var(--highlight-bar) solid var(--color-highlight);
+  background: var(--color-background);
+  font-size: var(--text-meta);
+}
+
+.dash__next span {
+  flex: 1;
+}
+
+.dash__seats {
+  font-weight: var(--weight-medium);
+}
+
+.dash__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+
+.dash--empty {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding-top: var(--space-4);
+}
+
+.dash__empty-title {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  text-align: center;
+}
+
+.dash__steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-cards);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dash__steps li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--card-padding);
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-hairline);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.dash__step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--icon-tile);
+  height: var(--icon-tile);
+  border-radius: var(--radius-input);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: var(--weight-medium);
+}
+
+@media (min-width: 1024px) {
+  .dash__grid {
+    grid-template-columns: 3fr 2fr;
+    align-items: start;
+  }
+}
