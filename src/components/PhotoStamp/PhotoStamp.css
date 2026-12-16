@@ -1,0 +1,11 @@
+.photo-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-tag);
+  background: var(--color-stamp-bg);
+  color: var(--color-on-primary);
+  font-family: var(--font-mono);
+  font-size: var(--text-stamp);
+}

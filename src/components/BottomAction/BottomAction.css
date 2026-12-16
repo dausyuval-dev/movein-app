@@ -1,0 +1,25 @@
+.bottom-action {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  margin: var(--gap-sections) calc(var(--screen-padding) * -1) 0;
+  padding: var(--space-3) var(--screen-padding);
+  background: var(--color-background);
+  border-top: var(--border-width) solid var(--color-hairline);
+}
+
+.bottom-action--tabs {
+  bottom: var(--tabbar-height);
+}
+
+.bottom-action__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+@media (min-width: 1024px) {
+  .bottom-action--tabs {
+    bottom: 0;
+  }
+}

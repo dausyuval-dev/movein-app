@@ -1,0 +1,16 @@
+.card {
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-hairline);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: var(--card-padding);
+}
+
+.card--flat {
+  box-shadow: none;
+}
+
+.card--highlight {
+  border-color: var(--color-highlight);
+  outline: var(--highlight-outline) solid var(--color-highlight);
+}

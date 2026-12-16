@@ -1,0 +1,25 @@
+.locked-address {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--card-padding);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-hairline);
+}
+
+.locked-address--open {
+  background: var(--color-background);
+  border-inline-end: var(--highlight-bar) solid var(--color-highlight);
+}
+
+.locked-address__label {
+  color: var(--color-success);
+  font-size: var(--text-small);
+  font-weight: var(--weight-medium);
+}
+
+.locked-address__value {
+  font-size: var(--text-section-title);
+  font-weight: var(--weight-medium);
+}

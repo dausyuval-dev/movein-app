@@ -1,0 +1,9 @@
+.skeleton {
+  display: block;
+  background: var(--color-divider);
+  border-radius: var(--radius-input);
+}
+
+.skeleton--round {
+  border-radius: var(--radius-tag);
+}

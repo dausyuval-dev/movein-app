@@ -1,0 +1,26 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text);
+  font-weight: var(--weight-medium);
+  font-size: var(--text-body);
+}
+
+.logo__in {
+  color: var(--color-primary);
+}
+
+.logo__icon {
+  width: var(--icon-tile);
+  height: var(--icon-tile);
+}
+
+.logo--large {
+  font-size: var(--text-screen-title);
+}
+
+.logo--large .logo__icon {
+  width: var(--icon-tile-large);
+  height: var(--icon-tile-large);
+}
