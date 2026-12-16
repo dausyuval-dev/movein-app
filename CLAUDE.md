@@ -25,6 +25,7 @@ src/
 
 ## Rules
 1. **Design only through CSS variables** from `src/styles/globals.css`. No hex colors, font sizes, radii or shadows written directly in component CSS. If a value is missing, add a token to globals.css first.
+   (Media-query breakpoints are the only exception, because CSS cannot use variables there: 720px, 1024px, 1200px.)
 2. **Always follow DESIGN.md**: Heebo 400/500 (600 only for prices), primary `--color-primary` is the only accent, highlight (`--color-highlight`) at most once per screen, no gradients, no glass, no emoji, no exclamation marks, no slash gender forms.
 3. **Static data only.** No backend, no fetch, no Supabase, no real forms. Buttons navigate or toggle local state (`useState`) – nothing is saved.
 4. Hebrew UI, `dir="rtl"`. Numbers, prices, dates and times inside `<bdi dir="ltr">` (use the `Num` component).

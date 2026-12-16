@@ -1,16 +1,29 @@
-# React + Vite
+# MoveIn – שכירות בלי מתווך
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Frontend של MoveIn (שיעור 6 בקורס Vibe Coding): אפליקציית React שמתרגמת את 26 המסכים שעוצבו ב-Google Stitch לממשק עובד עם ניווט, בעברית, RTL ו-mobile first. כל הנתונים סטטיים (Dummy data), אין Backend.
 
-Currently, two official plugins are available:
+## הרצה
+```bash
+npm install
+npm run dev
+```
+פותחים בדפדפן את הכתובת שמופיעה בטרמינל (בדרך כלל http://localhost:5173).
+העמוד `/screens` מציג את כל 26 המסכים עם קישור לכל אחד.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Stack
+Vite · React · React Router · CSS Variables (בלי Tailwind) · lucide-react לאייקונים.
 
-## React Compiler
+## מבנה
+| תיקייה / קובץ | מה יש בה |
+|---|---|
+| `DESIGN.md` | ה-Design System מ-Stitch – מקור האמת לעיצוב |
+| `CLAUDE.md` | כללי הפרויקט לסוכן הקוד |
+| `docs/PRD.md`, `docs/TASKS.md` | מה האפליקציה עושה, תוכנית העבודה ומפת ה-URL |
+| `design-reference/` | צילומי 26 המסכים ו-HTML שיוצא מ-Stitch |
+| `src/styles/globals.css` | כל הצבעים, הפונטים, הריווחים והפינות כ-CSS Variables |
+| `src/components/` | רכיב בכל תיקייה (Navbar, Footer, AppLayout, Button, ListingCard, SlotCard…) |
+| `src/pages/` | עמוד לכל מסך |
+| `src/data/` | נתוני דמו |
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## מסכים וכתובות
+ראו `docs/TASKS.md` (טבלת Routes) או את העמוד `/screens` באפליקציה.
