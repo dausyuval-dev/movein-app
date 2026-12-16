@@ -1,3 +1,7 @@
+.listing__aside {
+  display: contents;
+}
+
 .listing__main {
   display: flex;
   flex-direction: column;
@@ -85,6 +89,7 @@
   }
 
   .listing__aside {
+    display: block;
     position: sticky;
     top: calc(var(--navbar-height) + var(--space-4));
   }

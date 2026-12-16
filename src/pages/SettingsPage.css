@@ -1,0 +1,40 @@
+.settings__user {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.settings__avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--icon-tile-large);
+  height: var(--icon-tile-large);
+  border-radius: var(--radius-tag);
+  background: var(--color-tint);
+  color: var(--color-primary-700);
+  font-weight: var(--weight-medium);
+}
+
+.settings__user-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.settings__size {
+  display: flex;
+  justify-content: space-between;
+}
+
+.settings__size-value {
+  color: var(--color-primary);
+}
+
+.settings__range {
+  width: 100%;
+  accent-color: var(--color-primary);
+}
+
+.settings__logout {
+  margin-top: var(--space-4);
+}

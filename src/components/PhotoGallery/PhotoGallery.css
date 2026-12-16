@@ -85,3 +85,9 @@
 .gallery__thumb--active {
   border-color: var(--color-primary);
 }
+
+@media (min-width: 1024px) {
+  .gallery__main {
+    aspect-ratio: 16 / 9;
+  }
+}
