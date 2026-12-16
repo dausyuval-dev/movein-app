@@ -1,0 +1,110 @@
+.listing__main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-cards);
+}
+
+.listing__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.listing__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.listing__amenities {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.listing__amenities li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-2);
+  text-align: center;
+  font-size: var(--text-meta);
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-hairline);
+  border-radius: var(--radius-card);
+}
+
+.listing__amenities svg {
+  color: var(--color-primary);
+}
+
+.listing__req {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.listing__req svg {
+  color: var(--color-success);
+}
+
+.listing__req span {
+  flex: 1;
+}
+
+.listing__ask {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.listing__book {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.listing__price {
+  font-size: var(--text-price-small);
+  font-weight: var(--weight-price);
+}
+
+@media (min-width: 1024px) {
+  .listing {
+    display: grid;
+    grid-template-columns: 1fr calc(var(--sidebar-width) * 1.5);
+    gap: var(--space-8);
+    align-items: start;
+  }
+
+  .listing__aside {
+    position: sticky;
+    top: calc(var(--navbar-height) + var(--space-4));
+  }
+
+  .listing__aside .bottom-action {
+    position: static;
+    margin: 0;
+    padding: var(--space-5);
+    border: var(--border-width) solid var(--color-hairline);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-card);
+  }
+
+  .listing__book {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .listing__price {
+    font-size: var(--text-price);
+  }
+}

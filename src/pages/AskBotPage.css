@@ -1,0 +1,103 @@
+.ask {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.ask__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.ask__thumb {
+  width: var(--icon-tile-large);
+  height: var(--icon-tile-large);
+  object-fit: cover;
+  border-radius: var(--radius-input);
+}
+
+.ask__title {
+  font-size: var(--text-section-title);
+}
+
+.ask > .tag {
+  align-self: flex-start;
+}
+
+.ask__suggested {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.ask__chip {
+  height: var(--button-small-height);
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-tag);
+  border: var(--border-width) solid var(--color-hairline);
+  background: var(--color-surface);
+  cursor: pointer;
+}
+
+.ask__chat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+}
+
+.ask__typing {
+  display: flex;
+  gap: var(--space-1);
+  align-self: flex-end;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-hairline);
+}
+
+.ask__typing span {
+  width: var(--space-2);
+  height: var(--space-2);
+  border-radius: var(--radius-tag);
+  background: var(--color-primary);
+}
+
+.ask__typing span + span {
+  opacity: 0.5;
+}
+
+.ask__composer {
+  position: sticky;
+  bottom: var(--space-3);
+  display: flex;
+  gap: var(--space-2);
+}
+
+.ask__composer input {
+  flex: 1;
+  min-width: 0;
+  height: var(--input-height);
+  padding: 0 var(--space-4);
+  border: var(--border-width) solid var(--color-hairline);
+  border-radius: var(--radius-button);
+  background: var(--color-surface);
+}
+
+.ask__composer button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--input-height);
+  height: var(--input-height);
+  border: none;
+  border-radius: var(--radius-button);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  cursor: pointer;
+}
+
+.ask__note {
+  text-align: center;
+}
