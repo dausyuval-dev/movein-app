@@ -1,5 +1,5 @@
 import { useSearchParams } from 'react-router-dom'
-import { ChevronDown, Link2, RefreshCw, BellPlus, ShieldCheck } from 'lucide-react'
+import { ChevronDown, Link2, RefreshCw, BellPlus, ShieldCheck, WifiOff } from 'lucide-react'
 import SearchBar from '../components/SearchBar/SearchBar'
 import ListingCard from '../components/ListingCard/ListingCard'
 import EmptyState from '../components/EmptyState/EmptyState'
@@ -9,7 +9,6 @@ import Card from '../components/Card/Card'
 import Num from '../components/Num/Num'
 import { searchResults, filters } from '../data/listings'
 import houseSearch from '../assets/img/3d-house.svg'
-import cloud from '../assets/img/3d-shield.svg'
 import './SearchPage.css'
 
 /* Screens 6–9 – search and its states: ?state=loading | empty | offline */
@@ -57,7 +56,7 @@ export default function SearchPage() {
 
       {state === 'offline' && (
         <div className="search__state">
-          <EmptyState image={cloud} title="אין חיבור לאינטרנט" text="בדקו את החיבור לרשת ונסו לטעון את הדירות שוב">
+          <EmptyState icon={WifiOff} title="אין חיבור לאינטרנט" text="בדקו את החיבור לרשת ונסו לטעון את הדירות שוב">
             <Button to="/search" icon={RefreshCw} full>
               ניסיון נוסף
             </Button>
