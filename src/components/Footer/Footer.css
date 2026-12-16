@@ -1,0 +1,126 @@
+/* Mobile: bottom tab bar */
+.tabbar {
+  position: fixed;
+  bottom: 0;
+  inset-inline: 0;
+  z-index: 20;
+  height: var(--tabbar-height);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-bar);
+}
+
+.tabbar__logo,
+.tabbar__all {
+  display: none;
+}
+
+.tabbar__list {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  height: var(--tabbar-height);
+  max-width: var(--mobile-frame);
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.tabbar__tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  height: 100%;
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+}
+
+.tabbar__tab--active {
+  color: var(--color-primary);
+  font-weight: var(--weight-medium);
+}
+
+.tabbar__icon {
+  position: relative;
+  display: inline-flex;
+}
+
+.tabbar__dot {
+  position: absolute;
+  top: calc(var(--space-1) * -0.5);
+  inset-inline-end: calc(var(--space-1) * -1);
+  width: var(--space-2);
+  height: var(--space-2);
+  border-radius: var(--radius-tag);
+  background: var(--color-primary);
+}
+
+/* Desktop: right sidebar */
+@media (min-width: 1024px) {
+  .tabbar {
+    top: 0;
+    bottom: 0;
+    inset-inline-start: 0;
+    inset-inline-end: auto;
+    width: var(--sidebar-width);
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    padding: var(--space-6) var(--space-4);
+    box-shadow: none;
+    border-inline-end: var(--border-width) solid var(--color-hairline);
+  }
+
+  .tabbar__logo {
+    display: block;
+    padding: 0 var(--space-3);
+  }
+
+  .tabbar__list {
+    grid-auto-flow: row;
+    grid-auto-rows: var(--touch-target);
+    height: auto;
+    gap: var(--space-1);
+  }
+
+  .tabbar__tab {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: var(--space-3);
+    padding: 0 var(--space-3);
+    border-radius: var(--radius-small-button);
+    font-size: var(--text-body);
+  }
+
+  .tabbar__tab--active {
+    background: var(--color-tint);
+  }
+
+  .tabbar__all {
+    display: block;
+    margin-top: auto;
+    padding: 0 var(--space-3);
+    font-size: var(--text-meta);
+  }
+}
+
+/* Pages without tabs: small site footer */
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  max-width: var(--mobile-frame);
+  margin: 0 auto;
+  padding: var(--space-6) var(--screen-padding);
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+}
+
+.site-footer__links {
+  display: flex;
+  gap: var(--space-4);
+}

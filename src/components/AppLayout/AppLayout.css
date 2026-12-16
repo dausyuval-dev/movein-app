@@ -1,0 +1,37 @@
+.layout {
+  min-height: 100vh;
+}
+
+.layout__main > .navbar,
+.layout__content {
+  margin: 0 auto;
+  width: 100%;
+}
+
+.layout__content {
+  padding: var(--space-2) var(--screen-padding) var(--space-6);
+}
+
+.layout__content--narrow,
+.layout__main > .navbar {
+  max-width: var(--mobile-frame);
+}
+
+.layout--tabs .layout__content {
+  padding-bottom: calc(var(--tabbar-height) + var(--space-6));
+}
+
+@media (min-width: 1024px) {
+  .layout--tabs .layout__main {
+    margin-inline-start: var(--sidebar-width);
+  }
+
+  .layout--tabs .layout__content {
+    padding-bottom: var(--space-10);
+  }
+
+  .layout__content--wide,
+  .layout__main:has(.layout__content--wide) > .navbar {
+    max-width: var(--content-max);
+  }
+}
