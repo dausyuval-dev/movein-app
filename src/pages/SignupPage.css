@@ -1,0 +1,20 @@
+.signup__or {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--text-meta);
+}
+
+.signup__or::before,
+.signup__or::after {
+  content: '';
+  flex: 1;
+  height: var(--border-width);
+  background: var(--color-hairline);
+}
+
+.signup__terms {
+  text-align: center;
+  margin-top: var(--space-6);
+}

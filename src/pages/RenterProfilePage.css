@@ -1,0 +1,54 @@
+.profile__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.profile__ring {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: calc(var(--hero-icon) * 0.8);
+  height: calc(var(--hero-icon) * 0.8);
+  border-radius: var(--radius-tag);
+  border: var(--space-1) solid var(--color-primary);
+  border-inline-start-color: var(--color-divider);
+  background: var(--color-surface);
+  font-weight: var(--weight-medium);
+}
+
+.profile__ring span {
+  font-size: var(--text-small);
+  color: var(--color-text-muted);
+  font-weight: var(--weight-regular);
+}
+
+.profile__privacy {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.profile__budget {
+  color: var(--color-primary);
+  font-weight: var(--weight-medium);
+}
+
+.profile__range {
+  width: 100%;
+  accent-color: var(--color-primary);
+}
+
+.profile__range-labels {
+  display: flex;
+  justify-content: space-between;
+}
+
+.profile__divider {
+  border: none;
+  border-top: var(--border-width) solid var(--color-divider);
+  margin: var(--space-1) 0;
+}
