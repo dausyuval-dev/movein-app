@@ -1,0 +1,21 @@
+.room-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-hairline);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.room-row__img {
+  width: calc(var(--avatar-size) + var(--space-4));
+  height: calc(var(--avatar-size) + var(--space-4));
+  object-fit: cover;
+  border-radius: var(--radius-input);
+}
+
+.room-row__body {
+  flex: 1;
+}

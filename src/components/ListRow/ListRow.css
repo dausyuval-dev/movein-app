@@ -1,0 +1,23 @@
+.list-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: calc(var(--touch-target) + var(--space-2));
+  color: var(--color-text);
+}
+
+.list-row + .list-row {
+  border-top: var(--border-width) solid var(--color-divider);
+}
+
+.list-row__text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.list-row__icon,
+.list-row__chevron {
+  color: var(--color-text-muted);
+  flex-shrink: 0;
+}

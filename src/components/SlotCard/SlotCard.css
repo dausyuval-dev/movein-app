@@ -1,0 +1,60 @@
+.slot-card {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: calc(var(--touch-target) * 2);
+  padding: var(--card-padding);
+  text-align: start;
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-hairline);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+}
+
+.slot-card__main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.slot-card__time {
+  font-size: var(--text-section-title);
+  font-weight: var(--weight-medium);
+}
+
+.slot-card__seats {
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-tag);
+  background: var(--color-tint);
+  color: var(--color-primary-700);
+  font-size: var(--text-small);
+}
+
+.slot-card--selected {
+  border-color: var(--color-highlight);
+  outline: var(--highlight-outline) solid var(--color-highlight);
+}
+
+.slot-card--selected .slot-card__seats {
+  background: var(--color-warning-50);
+  color: var(--color-warning);
+}
+
+.slot-card--full {
+  background: var(--color-divider);
+  box-shadow: none;
+  cursor: not-allowed;
+  align-items: center;
+}
+
+.slot-card--full .slot-card__time {
+  text-decoration: line-through;
+  color: var(--color-text-muted);
+}
+
+.slot-card__clock {
+  color: var(--color-text-muted);
+}

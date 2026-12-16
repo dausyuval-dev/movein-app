@@ -1,0 +1,23 @@
+.hero-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--hero-icon);
+  height: var(--hero-icon);
+  margin: 0 auto;
+  padding: var(--space-3);
+  border-radius: var(--radius-tag);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.hero-image--large {
+  width: calc(var(--hero-icon) * 1.6);
+  height: calc(var(--hero-icon) * 1.6);
+  border-radius: var(--radius-sheet);
+}
+
+.hero-image--highlight {
+  outline: var(--highlight-outline) solid var(--color-highlight);
+  outline-offset: var(--space-1);
+}
