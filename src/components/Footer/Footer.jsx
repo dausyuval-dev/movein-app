@@ -1,61 +1,81 @@
 import { NavLink } from 'react-router-dom'
-import { Home, Heart, CalendarDays, User, Building2, MessageCircle, CircleUser } from 'lucide-react'
 import Logo from '../Logo/Logo'
+import Num from '../Num/Num'
+import { SmartLink } from '../ScrollLink/ScrollLink'
+import { FOOTER_COLS, TABS } from '../../data/nav'
 import './Footer.css'
 
-const TABS = {
-  renter: [
-    { to: '/search', label: 'בית', icon: Home },
-    { to: '/me/saved', label: 'שמורים', icon: Heart },
-    { to: '/me/viewings', label: 'הצפיות שלי', icon: CalendarDays, dot: true },
-    { to: '/me/profile', label: 'פרופיל', icon: User },
-  ],
-  landlord: [
-    { to: '/dashboard', label: 'הדירות שלי', icon: Building2, end: true },
-    { to: '/dashboard/questions', label: 'שאלות', icon: MessageCircle, dot: true },
-    { to: '/settings', label: 'פרופיל', icon: CircleUser },
-  ],
+/* The one footer of the whole product.
+   Every page: dark footer with links. site: adds the link columns and the big wordmark.
+   tabs="renter" | "landlord": on mobile it becomes the fixed tab bar. */
+export default function Footer({ site = false, tabs }) {
+  return (
+    <>
+      <footer className={`footer ${site ? 'footer--site' : ''} ${tabs ? 'footer--tabs' : ''}`}>
+        <div className="wrap">
+          {site && (
+            <div className="footer__top">
+              <div className="footer__brand">
+                <Logo dark />
+                <p>שכירות ישירה בין שוכרים לבעלי דירות פרטיים. מודעות מאומתות, צפיות קבוצתיות ודוח מצב חתום.</p>
+              </div>
+              <div className="footer__cols">
+                {FOOTER_COLS.map((c) => (
+                  <nav key={c.title} aria-label={c.title}>
+                    <p className="footer__title">{c.title}</p>
+                    <ul>
+                      {c.links.map(([label, href]) => (
+                        <li key={label}>
+                          <SmartLink href={href}>{label}</SmartLink>
+                        </li>
+                      ))}
+                    </ul>
+                  </nav>
+                ))}
+              </div>
+            </div>
+          )}
+          <div className="footer__bottom">
+            <span>
+              © <Num>2026</Num> MoveIn · פרויקט קורס, כל הנתונים לדוגמה · תמונות: Unsplash
+            </span>
+            {!site && (
+              <nav className="footer__links" aria-label="קישורים">
+                <SmartLink href="/screens">כל המסכים</SmartLink>
+                <SmartLink href="/privacy">פרטיות</SmartLink>
+                <SmartLink href="/accessibility">נגישות</SmartLink>
+                <SmartLink href="/terms">תנאי שימוש</SmartLink>
+              </nav>
+            )}
+          </div>
+        </div>
+        {site && (
+          <div className="footer__word" aria-hidden="true" dir="ltr">
+            MoveIn
+          </div>
+        )}
+      </footer>
+      {tabs && <TabBar tabs={tabs} />}
+    </>
+  )
 }
 
-/* Shared footer on every page.
-   tabs="renter" | "landlord": bottom tab bar (mobile) that becomes a right sidebar on desktop.
-   No tabs: a small site footer line under the content. */
-export default function Footer({ tabs }) {
-  if (!tabs) {
-    return (
-      <footer className="site-footer">
-        <span>MoveIn · שכירות בלי מתווך</span>
-        <nav className="site-footer__links" aria-label="קישורים">
-          <NavLink to="/screens">כל המסכים</NavLink>
-          <NavLink to="/settings">פרטיות</NavLink>
-        </nav>
-      </footer>
-    )
-  }
-
+function TabBar({ tabs }) {
   return (
-    <footer className="tabbar">
-      <div className="tabbar__logo">
-        <Logo />
-      </div>
-      <nav aria-label="ניווט ראשי">
-        <ul className="tabbar__list">
-          {TABS[tabs].map(({ to, label, icon: Icon, dot, end }) => (
-            <li key={to}>
-              <NavLink to={to} end={end} className={({ isActive }) => `tabbar__tab ${isActive ? 'tabbar__tab--active' : ''}`}>
-                <span className="tabbar__icon">
-                  <Icon size={20} strokeWidth={1.5} aria-hidden="true" />
-                  {dot && <span className="tabbar__dot" aria-label="חדש" />}
-                </span>
-                {label}
-              </NavLink>
-            </li>
-          ))}
-        </ul>
-      </nav>
-      <NavLink to="/screens" className="tabbar__all">
-        כל המסכים
-      </NavLink>
-    </footer>
+    <nav className="tabbar" aria-label="תפריט תחתון">
+      <ul className="tabbar__list">
+        {TABS[tabs].map(({ to, label, icon: Icon, dot, end }) => (
+          <li key={to}>
+            <NavLink to={to} end={end} className={({ isActive }) => `tabbar__tab ${isActive ? 'tabbar__tab--active' : ''}`}>
+              <span className="tabbar__icon">
+                <Icon size={20} strokeWidth={1.5} aria-hidden="true" />
+                {dot && <span className="tabbar__dot" aria-label="חדש" />}
+              </span>
+              {label}
+            </NavLink>
+          </li>
+        ))}
+      </ul>
+    </nav>
   )
 }

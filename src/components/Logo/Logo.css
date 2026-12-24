@@ -1,10 +1,12 @@
 .logo {
   display: inline-flex;
+  min-height: var(--touch-target);
   align-items: center;
   gap: var(--space-2);
   color: var(--color-text);
   font-weight: var(--weight-medium);
-  font-size: var(--text-body);
+  font-size: var(--text-price-small);
+  letter-spacing: var(--tracking-tight);
 }
 
 .logo__in {
@@ -23,4 +25,12 @@
 .logo--large .logo__icon {
   width: var(--icon-tile-large);
   height: var(--icon-tile-large);
+}
+
+.logo--dark {
+  color: var(--on-dark);
+}
+
+.logo--dark .logo__in {
+  color: var(--color-sky);
 }

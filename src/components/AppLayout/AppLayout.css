@@ -1,19 +1,24 @@
 .layout {
+  display: flex;
+  flex-direction: column;
   min-height: 100vh;
 }
 
-.layout__main > .navbar,
+.layout main:focus {
+  outline: none;
+}
+
+.layout > .footer {
+  margin-top: auto;
+}
+
 .layout__content {
-  margin: 0 auto;
   width: 100%;
+  margin: 0 auto;
+  padding: var(--space-2) 0 var(--space-8);
 }
 
-.layout__content {
-  padding: var(--space-2) var(--screen-padding) var(--space-6);
-}
-
-.layout__content--narrow,
-.layout__main > .navbar {
+.layout__content--narrow {
   max-width: var(--mobile-frame);
 }
 
@@ -21,17 +26,49 @@
   padding-bottom: calc(var(--tabbar-height) + var(--space-6));
 }
 
+.skip-link {
+  position: absolute;
+  inset-inline-start: var(--space-4);
+  top: calc(var(--space-16) * -1);
+  z-index: 100;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-button);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.skip-link:focus {
+  top: var(--space-2);
+}
+
+/* The desktop panel is a companion to the page, not needed on small screens */
+.layout__body--split > .side-panel,
+.layout__body--split > .listing-summary {
+  display: none;
+}
+
 @media (min-width: 1024px) {
-  .layout--tabs .layout__main {
-    margin-inline-start: var(--sidebar-width);
-  }
-
+  .layout__content,
   .layout--tabs .layout__content {
-    padding-bottom: var(--space-10);
+    padding: var(--space-8) 0 var(--space-16);
   }
 
-  .layout__content--wide,
-  .layout__main:has(.layout__content--wide) > .navbar {
-    max-width: var(--content-max);
+  .layout__content--narrow {
+    max-width: var(--flow-column);
+  }
+
+  .layout__body--split {
+    display: grid;
+    grid-template-columns: var(--flow-column) 1fr;
+    align-items: start;
+    gap: var(--space-16);
+  }
+
+  .layout__body--split > .side-panel,
+  .layout__body--split > .listing-summary {
+    position: sticky;
+    top: calc(var(--navbar-height) + var(--space-4));
+    display: flex;
+    margin: var(--space-8) 0 var(--space-16);
   }
 }
