@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import { Heart, Share2, Expand } from 'lucide-react'
+import { Share2, Expand } from 'lucide-react'
 import PhotoStamp from '../PhotoStamp/PhotoStamp'
+import SaveButton from '../SaveButton/SaveButton'
 import Num from '../Num/Num'
 import './PhotoGallery.css'
 
@@ -13,9 +14,7 @@ export default function PhotoGallery({ photos }) {
       <div className="gallery__main">
         <img src={photo.src} alt={photo.label} />
         <div className="gallery__actions">
-          <button type="button" aria-label="שמירה">
-            <Heart size={18} strokeWidth={1.5} />
-          </button>
+          <SaveButton />
           <button type="button" aria-label="שיתוף">
             <Share2 size={18} strokeWidth={1.5} />
           </button>

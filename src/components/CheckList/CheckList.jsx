@@ -8,7 +8,7 @@ export default function CheckList({ items }) {
       {items.map((item) => (
         <li key={typeof item === 'string' ? item : item.label}>
           <CircleCheck size={18} strokeWidth={1.5} aria-hidden="true" />
-          {typeof item === 'string' ? item : item.text}
+          <span>{typeof item === 'string' ? item : item.text}</span>
         </li>
       ))}
     </ul>

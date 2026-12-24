@@ -1,7 +1,7 @@
 import './EmptyState.css'
 
 /* One illustration, one title, one sentence, then actions (children). */
-export default function EmptyState({ image, icon: Icon, title, text, children, boxed = true }) {
+export default function EmptyState({ image, icon: Icon, title, text, children, boxed = true, as: Title = 'h1' }) {
   return (
     <div className={`empty-state ${boxed ? 'empty-state--boxed' : ''}`}>
       {Icon && (
@@ -14,7 +14,7 @@ export default function EmptyState({ image, icon: Icon, title, text, children, b
           <img src={image} alt="" />
         </div>
       )}
-      <h1 className="empty-state__title">{title}</h1>
+      <Title className="empty-state__title">{title}</Title>
       {text && <p className="empty-state__text">{text}</p>}
       {children && <div className="empty-state__actions">{children}</div>}
     </div>

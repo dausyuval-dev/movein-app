@@ -2,8 +2,8 @@
   position: sticky;
   bottom: 0;
   z-index: 5;
-  margin: var(--gap-sections) calc(var(--screen-padding) * -1) 0;
-  padding: var(--space-3) var(--screen-padding);
+  margin: var(--gap-sections) calc(var(--gutter) * -1) 0;
+  padding: var(--space-3) var(--gutter);
   background: var(--color-background);
   border-top: var(--border-width) solid var(--color-hairline);
 }
@@ -18,8 +18,14 @@
   gap: var(--space-2);
 }
 
+/* Desktop: a normal block at the end of the column */
 @media (min-width: 1024px) {
+  .bottom-action,
   .bottom-action--tabs {
-    bottom: 0;
+    position: static;
+    margin: var(--gap-sections) 0 0;
+    padding: 0;
+    border: none;
+    background: none;
   }
 }
