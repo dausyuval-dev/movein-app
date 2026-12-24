@@ -14,11 +14,19 @@
 | 10 | Condition report (23–25) + settings (26) | done |
 | 11 | Routing for all pages + /screens index + 404 | done |
 | 12 | Responsive check at 375px and desktop | done |
+| 13 | Home page as `/`: 13 sections, privacy / accessibility / terms pages | done |
+| 14 | One Navbar + Footer for home page and app, desktop side panels | done |
+| 15 | Photos instead of illustrations, one data source for all listings | done |
+| 16 | Accessibility pass: skip link, 44px targets, one h1, page titles | done |
 
 ## Routes
 | URL | Page component | Screen # |
 |-----|----------------|----------|
-| / | WelcomePage | 1 |
+| / | LandingPage | home page (new) |
+| /privacy | PrivacyPage | text page (new) |
+| /accessibility | AccessibilityPage | text page (new) |
+| /terms | TermsPage | text page (new) |
+| /welcome | WelcomePage | 1 |
 | /auth | SignupPage | 2 |
 | /auth/verify | VerifyEmailPage | 3 |
 | /auth/role | ChooseRolePage | 4 |
