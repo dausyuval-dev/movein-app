@@ -1,0 +1,17 @@
+.how { background: var(--color-dark); color: var(--on-dark); }
+.how-panel { position: relative; border-radius: var(--radius-panel); padding: var(--size-72) var(--size-56) var(--size-36); background: var(--gradient-panel); overflow: hidden; }
+.how-toggle { position: absolute; top: var(--size-18); left: 50%; transform: translateX(-50%); display: flex; background: var(--on-dark-15); border-radius: var(--radius-button); padding: var(--space-1); }
+.how-toggle button { white-space: nowrap; padding: var(--size-7) var(--size-18); border-radius: var(--radius-small); font-size: var(--text-meta); color: var(--on-dark-80); min-height: var(--touch-target); }
+.how-toggle button.on { background: var(--color-surface); color: var(--color-text); font-weight: var(--weight-medium); }
+.how-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-10); animation: how-in 0.45s ease; }
+@keyframes how-in { from { opacity: 0; transform: translateY(var(--size-6)); } to { opacity: 1; transform: none; } }
+.how-step { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-10); align-items: center; }
+.how-n { display: inline-grid; place-items: center; width: var(--size-26); height: var(--size-26); border-radius: var(--radius-xs); background: var(--color-surface); color: var(--color-text); font-weight: var(--weight-price); font-size: var(--text-meta); margin-bottom: var(--space-3); }
+.how-step h3 { font-size: var(--text-price-small); margin-bottom: var(--size-6); }
+.how-step p { color: var(--on-dark-65); font-size: var(--text-ui); max-width: var(--size-440); }
+.code-box { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); background: var(--color-dark); border: var(--border-width) solid var(--on-dark-15); border-radius: var(--radius-inner); padding: var(--space-4) var(--size-18); font: var(--weight-regular) var(--text-meta) var(--font-mono); color: var(--color-sky); }
+.code-box svg { color: var(--on-dark-65); flex: none; }
+.how-foot { display: flex; justify-content: space-between; align-items: center; gap: var(--space-5); flex-wrap: wrap; border-top: var(--border-width) solid var(--on-dark-15); margin-top: var(--space-10); padding-top: var(--space-6); }
+.how-foot b { font-weight: var(--weight-medium); font-size: var(--text-lead); }
+.how-foot p { color: var(--on-dark-65); font-size: var(--text-meta); }
+@media (max-width: 900px) { .how-panel { padding: var(--size-72) var(--space-5) var(--space-8); } .how-step { grid-template-columns: 1fr; gap: var(--space-4); } }

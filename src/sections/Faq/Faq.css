@@ -1,0 +1,13 @@
+.faq { display: grid; grid-template-columns: 1fr 1.4fr; gap: var(--space-16); align-items: start; }
+.faq-lead { margin-top: var(--space-4); }
+.faq-list { border-top: var(--border-width) solid var(--color-hairline); }
+.faq-item { border-bottom: var(--border-width) solid var(--color-hairline); }
+.faq-item h3 { font-size: var(--text-lead); }
+.faq-item button { width: 100%; display: flex; justify-content: space-between; gap: var(--space-4); align-items: center; text-align: start; padding: var(--space-5) 0; font-weight: var(--weight-medium); letter-spacing: var(--tracking-tight); }
+.faq-item button svg { flex: none; transition: transform var(--transition); color: var(--color-text-muted); }
+.faq-item.open button svg { transform: rotate(45deg); color: var(--color-primary); }
+.faq-a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.35s ease; }
+.faq-a p { overflow: hidden; color: var(--color-text-muted); max-width: var(--size-620); }
+.faq-item.open .faq-a { grid-template-rows: 1fr; }
+.faq-item.open .faq-a p { padding-bottom: var(--space-5); }
+@media (max-width: 900px) { .faq { grid-template-columns: 1fr; gap: var(--space-6); } }

@@ -1,0 +1,9 @@
+.closing { padding: var(--space-section) 0 var(--size-120); background: var(--gradient-closing); }
+.closing-card { position: relative; overflow: hidden; background: var(--color-surface); border-radius: var(--radius-panel); padding: var(--size-72) var(--space-6); text-align: center; box-shadow: var(--shadow-deep); }
+.closing-card h2 { margin: var(--space-6) 0 var(--space-3); }
+.closing-card p { color: var(--color-text-soft); margin-bottom: var(--space-6); }
+.closing-logo { display: inline-grid; place-items: center; width: var(--size-84); height: var(--size-84); border-radius: var(--radius-card-lg); background: var(--color-surface); box-shadow: var(--shadow-primary); }
+.closing-ring { position: absolute; top: 50%; width: var(--size-420); height: var(--size-420); border-radius: 50%; translate: 0 -50%; border: var(--border-width) dashed var(--color-tint-strong); }
+.closing-ring.s { inset-inline-start: calc(var(--size-250) * -1); }
+.closing-ring.e { inset-inline-end: calc(var(--size-250) * -1); }
+@media (max-width: 640px) { .closing-ring { display: none; } }

@@ -1,0 +1,6 @@
+.listings-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
+@media (max-width: 980px) { .listings-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .listings-grid { grid-template-columns: 1fr; } }
+
+.listings-grid > .reveal { height: 100%; }
+.listings-more { margin-top: var(--space-8); }
