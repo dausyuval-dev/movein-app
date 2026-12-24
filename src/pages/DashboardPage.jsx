@@ -1,13 +1,15 @@
 import { useSearchParams } from 'react-router-dom'
-import { Plus, CalendarDays, Users, Link2 } from 'lucide-react'
+import { useState } from 'react'
+import { Plus, CalendarDays, Users } from 'lucide-react'
 import StatRow from '../components/StatRow/StatRow'
 import QuestionItem from '../components/QuestionItem/QuestionItem'
 import HeroImage from '../components/HeroImage/HeroImage'
 import Card from '../components/Card/Card'
 import Tag from '../components/Tag/Tag'
+import CopyButton from '../components/CopyButton/CopyButton'
 import Button from '../components/Button/Button'
 import Num from '../components/Num/Num'
-import { stats, questions } from '../data/landlord'
+import { stats, questions, candidates } from '../data/landlord'
 import { listing, roomImages } from '../data/listings'
 import house from '../assets/img/3d-house.svg'
 import './DashboardPage.css'
@@ -19,6 +21,7 @@ export default function DashboardPage() {
 }
 
 function ActiveDashboard() {
+  const [showCandidates, setShowCandidates] = useState(false)
   return (
     <div className="dash">
       <div className="page-title">
@@ -49,13 +52,28 @@ function ActiveDashboard() {
               <Num className="dash__seats">6/10</Num>
             </div>
             <div className="dash__actions">
-              <Button size="small" icon={Users}>
+              <Button size="small" icon={Users} aria-expanded={showCandidates} onClick={() => setShowCandidates(!showCandidates)}>
                 לוח המועמדים
               </Button>
-              <Button size="small" variant="secondary" icon={Link2}>
+              <CopyButton text="movein.co.il/l/bialik-12" variant="secondary">
                 העתקת לינק
-              </Button>
+              </CopyButton>
             </div>
+            {showCandidates && (
+              <ul className="dash__candidates">
+                {candidates.map((c) => (
+                  <li key={c.name}>
+                    <span className="avatar" aria-hidden="true">
+                      {c.name[0]}
+                    </span>
+                    <span className="dash__listing-text">
+                      {c.name} <span className="muted">· {c.note}</span>
+                    </span>
+                    <Tag tone={c.match ? 'success' : 'neutral'}>{c.match ? 'מתאים' : 'לא מתאים'}</Tag>
+                  </li>
+                ))}
+              </ul>
+            )}
           </Card>
 
           <Button to="/listings/new/details" variant="secondary" icon={Plus} full>

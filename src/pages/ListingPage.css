@@ -83,7 +83,7 @@
 @media (min-width: 1024px) {
   .listing {
     display: grid;
-    grid-template-columns: 1fr calc(var(--sidebar-width) * 1.5);
+    grid-template-columns: 1fr var(--size-340);
     gap: var(--space-8);
     align-items: start;
   }
@@ -101,7 +101,7 @@
     border: var(--border-width) solid var(--color-hairline);
     border-radius: var(--radius-card);
     background: var(--color-surface);
-    box-shadow: var(--shadow-card);
+    box-shadow: var(--shadow-float);
   }
 
   .listing__book {

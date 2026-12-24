@@ -5,12 +5,16 @@ import LockedAddress from '../components/LockedAddress/LockedAddress'
 import Button from '../components/Button/Button'
 import BottomAction from '../components/BottomAction/BottomAction'
 import Num from '../components/Num/Num'
-import { listing } from '../data/listings'
+import { useParams } from 'react-router-dom'
+import NotFoundPage from './NotFoundPage'
+import { getListing } from '../data/listings'
 import seal from '../assets/img/3d-seal.svg'
 import './BookedPage.css'
 
 /* Screen 15 – viewing booked, exact address revealed. */
 export default function BookedPage() {
+  const listing = getListing(useParams().slug)
+  if (!listing) return <NotFoundPage />
   return (
     <div className="booked">
       <HeroImage src={seal} />

@@ -38,3 +38,19 @@
 .settings__logout {
   margin-top: var(--space-4);
 }
+
+.settings__title {
+  margin-bottom: var(--space-4);
+}
+
+@media (min-width: 1024px) {
+  .settings {
+    columns: 2;
+    column-gap: var(--space-6);
+  }
+
+  .settings > .card {
+    break-inside: avoid;
+    margin: 0 0 var(--space-5);
+  }
+}

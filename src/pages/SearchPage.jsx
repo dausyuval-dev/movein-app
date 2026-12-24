@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { ChevronDown, Link2, RefreshCw, BellPlus, ShieldCheck, WifiOff } from 'lucide-react'
 import SearchBar from '../components/SearchBar/SearchBar'
@@ -29,7 +30,7 @@ export default function SearchPage() {
         <p className="muted">{subtitle}</p>
       </div>
 
-      <div className="stack">
+      <div className="search__tools">
         {state === 'empty' && <SearchBar value="פלורנטין · עד 4,500 ₪ · חיות" endIcon="clear" />}
         {state === 'offline' && <SearchBar endIcon="offline" />}
         {state === 'loading' && <SearchBar value="תל אביב · מרכז העיר" />}
@@ -43,7 +44,7 @@ export default function SearchPage() {
 
       {state === 'empty' && (
         <div className="search__state">
-          <EmptyState image={houseSearch} title="אין דירות שמתאימות לסינון" text="אפשר לנקות חלק מהמסננים או לשמור התראה לרגע שתעלה דירה מתאימה">
+          <EmptyState as="h2" image={houseSearch} title="אין דירות שמתאימות לסינון" text="אפשר לנקות חלק מהמסננים או לשמור התראה לרגע שתעלה דירה מתאימה">
             <Button to="/search" full>
               ניקוי סינון
             </Button>
@@ -56,7 +57,7 @@ export default function SearchPage() {
 
       {state === 'offline' && (
         <div className="search__state">
-          <EmptyState icon={WifiOff} title="אין חיבור לאינטרנט" text="בדקו את החיבור לרשת ונסו לטעון את הדירות שוב">
+          <EmptyState as="h2" icon={WifiOff} title="אין חיבור לאינטרנט" text="בדקו את החיבור לרשת ונסו לטעון את הדירות שוב">
             <Button to="/search" icon={RefreshCw} full>
               ניסיון נוסף
             </Button>
@@ -72,7 +73,7 @@ export default function SearchPage() {
           <div className="section-head">
             <h2>מתאימות לך</h2>
             <span className="muted">
-              <Num>12</Num> דירות
+              <Num>{searchResults.length}</Num> דירות
             </span>
           </div>
           <div className="search__grid">
@@ -87,12 +88,14 @@ export default function SearchPage() {
 }
 
 function FilterChips() {
+  const [active, setActive] = useState([filters[0]])
+  const toggle = (f) => setActive(active.includes(f) ? active.filter((x) => x !== f) : [...active, f])
   return (
     <div className="search__filters" role="group" aria-label="סינון">
-      {filters.map((f, i) => (
-        <button key={f} type="button" className={`search__chip ${i === 0 ? 'search__chip--active' : ''}`}>
+      {filters.map((f) => (
+        <button key={f} type="button" className={`search__chip ${active.includes(f) ? 'search__chip--active' : ''}`} aria-pressed={active.includes(f)} onClick={() => toggle(f)}>
           {f}
-          {i === 0 && <ChevronDown size={16} strokeWidth={1.5} aria-hidden="true" />}
+          <ChevronDown size={16} strokeWidth={1.5} aria-hidden="true" />
         </button>
       ))}
     </div>

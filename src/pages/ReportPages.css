@@ -137,3 +137,17 @@
   background: var(--color-success-50);
   border: var(--border-width) solid var(--color-success);
 }
+
+/* Close-ups of the same room (dummy photos) */
+.report__zoom--start,
+.report__zoom--end {
+  scale: 1.9;
+}
+
+.report__zoom--start {
+  transform-origin: 85% 80%;
+}
+
+.report__zoom--end {
+  transform-origin: 10% 25%;
+}

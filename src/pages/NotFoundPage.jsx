@@ -10,8 +10,8 @@ export default function NotFoundPage() {
         <Button to="/search" full>
           לחיפוש דירות
         </Button>
-        <Button to="/screens" variant="secondary" full>
-          לכל המסכים
+        <Button to="/" variant="secondary" full>
+          לדף הבית
         </Button>
       </EmptyState>
     </div>

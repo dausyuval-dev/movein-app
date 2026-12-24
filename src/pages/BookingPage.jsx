@@ -12,7 +12,8 @@ import BottomAction from '../components/BottomAction/BottomAction'
 import HeroImage from '../components/HeroImage/HeroImage'
 import Num from '../components/Num/Num'
 import { days, slots, fullSlot, suggestedSlot } from '../data/viewings'
-import { listing } from '../data/listings'
+import { getListing } from '../data/listings'
+import NotFoundPage from './NotFoundPage'
 import shield from '../assets/img/3d-shield.svg'
 import './BookingPage.css'
 
@@ -20,6 +21,8 @@ import './BookingPage.css'
 export default function BookingPage() {
   const [params] = useSearchParams()
   const state = params.get('state')
+  const { slug } = useParams()
+  if (!getListing(slug)) return <NotFoundPage />
   if (state === 'full') return <SlotFull />
   if (state === 'not-eligible') return <NotEligible />
   return <PickSlot />
@@ -27,6 +30,7 @@ export default function BookingPage() {
 
 function PickSlot() {
   const { slug } = useParams()
+  const listing = getListing(slug)
   const navigate = useNavigate()
   const [day, setDay] = useState('thu')
   const [slot, setSlot] = useState('s1')
@@ -130,6 +134,7 @@ function SlotFull() {
 }
 
 function NotEligible() {
+  const listing = getListing(useParams().slug)
   return (
     <div className="booking__ineligible">
       <HeroImage src={shield} />

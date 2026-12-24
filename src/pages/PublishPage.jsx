@@ -92,7 +92,7 @@ function Details() {
 }
 
 function Photos() {
-  const photos = [roomImages.living, roomImages.kitchen, roomImages.bedroom, roomImages.living]
+  const photos = [roomImages.living, roomImages.kitchen, roomImages.bedroom]
   return (
     <>
       <div className="page-title">

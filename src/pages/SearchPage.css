@@ -1,3 +1,8 @@
+.search__tools {
+  display: grid;
+  gap: var(--gap-cards);
+}
+
 .search__filters {
   display: flex;
   gap: var(--space-2);
@@ -62,6 +67,9 @@
 }
 
 .search__state {
+  width: 100%;
+  max-width: var(--size-520);
+  margin-inline: auto;
   margin-top: var(--space-10);
 }
 
@@ -92,5 +100,35 @@
 @media (min-width: 1200px) {
   .search__grid {
     grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Desktop: search and filters on one row, the link box beside them */
+@media (min-width: 1024px) {
+  .search__tools {
+    grid-template-columns: 1.4fr 1fr;
+    align-items: start;
+  }
+
+  .search__tools > .search__link {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+
+  .search__tools > :only-child {
+    grid-column: 1 / -1;
+  }
+
+  .search__grid {
+    gap: var(--space-6);
+  }
+
+  .search__loading {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .search__loading > .search__filters {
+    grid-column: 1 / -1;
   }
 }

@@ -54,3 +54,16 @@
     display: none;
   }
 }
+
+@media (min-width: 1024px) {
+  .screens {
+    columns: 2;
+    column-gap: var(--space-8);
+  }
+
+  .screens .section {
+    break-inside: avoid;
+    margin-top: 0;
+    margin-bottom: var(--space-8);
+  }
+}

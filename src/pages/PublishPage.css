@@ -80,8 +80,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: var(--space-6);
-  height: var(--space-6);
+  width: var(--icon-tile);
+  height: var(--icon-tile);
   border: none;
   border-radius: var(--radius-tag);
   background: var(--color-stamp-bg);
@@ -184,4 +184,11 @@
 
 .publish__plan-radio {
   color: var(--color-text-muted);
+}
+
+/* Larger touch area than the visible circle */
+.publish__remove::after {
+  content: '';
+  position: absolute;
+  inset: calc(var(--size-6) * -1);
 }

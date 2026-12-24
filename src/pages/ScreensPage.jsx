@@ -11,9 +11,10 @@ export default function ScreensPage() {
       <div className="page-title">
         <h1>כל המסכים</h1>
         <p className="muted">
-          <Num>26</Num> המסכים מהעיצוב בשיעור 5, כל אחד בכתובת משלו
+          <Num>26</Num> המסכים מהעיצוב בשיעור 5, כל אחד בכתובת משלו. דף הבית הוא תוספת חדשה, והוא נמצא <Link to="/">בכתובת הראשית</Link>
         </p>
       </div>
+      <div className="screens">
       {SCREENS.map((g) => (
         <section key={g.group} className="section">
           <h2>{g.group}</h2>
@@ -35,6 +36,7 @@ export default function ScreensPage() {
           </ul>
         </section>
       ))}
+      </div>
     </>
   )
 }

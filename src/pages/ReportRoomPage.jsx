@@ -24,7 +24,7 @@ export default function ReportRoomPage() {
       <div className="report__photos">
         {roomPhotos.map((p) => (
           <div key={p.id} className="report__photo">
-            <img src={p.src} alt={`תמונה ${p.id}`} />
+            <img src={p.src} alt={`חדר שינה, תמונה ${p.id}`} className={p.zoom ? `report__zoom--${p.zoom}` : ''} />
             <span className="report__stamp">
               <PhotoStamp date={p.date} time={p.time} />
             </span>

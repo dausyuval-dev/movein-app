@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import TextField from '../components/TextField/TextField'
 import Button from '../components/Button/Button'
 import './SignupPage.css'
@@ -37,7 +37,7 @@ export default function SignupPage() {
         <Button variant="secondary" full onClick={() => navigate('/auth/role')}>
           המשך עם Google
         </Button>
-        <p className="muted signup__terms">המשך ההרשמה מהווה אישור של תנאי השימוש ומדיניות הפרטיות</p>
+        <p className="muted signup__terms">המשך ההרשמה מהווה אישור של <Link to="/terms">תנאי השימוש</Link> ו<Link to="/privacy">מדיניות הפרטיות</Link></p>
       </div>
     </>
   )

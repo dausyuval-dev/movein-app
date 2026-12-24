@@ -2,16 +2,20 @@ import { SendHorizontal } from 'lucide-react'
 import ChatBubble from '../components/ChatBubble/ChatBubble'
 import Tag from '../components/Tag/Tag'
 import Num from '../components/Num/Num'
-import { listing, roomImages } from '../data/listings'
+import { useParams } from 'react-router-dom'
+import NotFoundPage from './NotFoundPage'
+import { getListing } from '../data/listings'
 import { chat, suggestedQuestions } from '../data/bot'
 import './AskBotPage.css'
 
 /* Screen 11 – Q&A bot about one listing. Answers only from the listing data. */
 export default function AskBotPage() {
+  const listing = getListing(useParams().slug)
+  if (!listing) return <NotFoundPage />
   return (
     <div className="ask">
       <div className="ask__head">
-        <img src={roomImages.living} alt="" className="ask__thumb" />
+        <img src={listing.photos[0].src} alt="" className="ask__thumb" />
         <div>
           <h1 className="ask__title">שאלות על הדירה</h1>
           <p className="muted">

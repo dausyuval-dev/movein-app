@@ -18,7 +18,7 @@ export default function ReportSummaryPage() {
         <HeroImage src={seal} />
         <h1>דוח כניסה דיגיטלי</h1>
         <span className="report__seal-chip">
-          נחתם ונעול · <span className="mono">{signedAt.date} · {signedAt.time}</span>
+          ממתין לחתימת השוכר · <span className="mono">{signedAt.date}</span>
         </span>
       </div>
 

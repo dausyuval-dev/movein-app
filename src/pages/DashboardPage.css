@@ -106,3 +106,25 @@
     align-items: start;
   }
 }
+
+.dash__candidates {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dash__candidates li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: calc(var(--touch-target) + var(--space-3));
+  border-top: var(--border-width) solid var(--color-divider);
+}
+
+@media (min-width: 1024px) {
+  .dash--empty {
+    width: 100%;
+    max-width: var(--flow-column);
+    margin: 0 auto;
+  }
+}

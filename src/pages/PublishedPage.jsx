@@ -1,7 +1,8 @@
-import { Copy, Share2, Check } from 'lucide-react'
+import { Share2, Check } from 'lucide-react'
 import Stepper from '../components/Stepper/Stepper'
 import HeroImage from '../components/HeroImage/HeroImage'
 import Card from '../components/Card/Card'
+import CopyButton from '../components/CopyButton/CopyButton'
 import Button from '../components/Button/Button'
 import BottomAction from '../components/BottomAction/BottomAction'
 import { publishSteps } from '../data/landlord'
@@ -23,9 +24,7 @@ export default function PublishedPage() {
         <h2 className="published__label">הקישור הציבורי שלך לשיתוף</h2>
         <div className="published__link">
           <span dir="ltr">movein.co.il/l/bialik-12</span>
-          <Button size="small" icon={Copy}>
-            העתקה
-          </Button>
+          <CopyButton text="movein.co.il/l/bialik-12" />
         </div>
         <div className="published__qr" role="img" aria-label="קוד QR לדף הדירה">
           {Array.from({ length: 49 }).map((_, i) => (

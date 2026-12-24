@@ -1,4 +1,4 @@
-import { User, Repeat, Mail, MessageSquare, Contrast, ShieldCheck, Trash2, LogOut } from 'lucide-react'
+import { User, Repeat, Mail, MessageSquare, Contrast, ShieldCheck, Trash2, LogOut, PersonStanding } from 'lucide-react'
 import Card from '../components/Card/Card'
 import Tag from '../components/Tag/Tag'
 import ListRow from '../components/ListRow/ListRow'
@@ -10,6 +10,8 @@ import './SettingsPage.css'
 export default function SettingsPage() {
   return (
     <>
+      <h1 className="settings__title">הגדרות ופרטיות</h1>
+      <div className="settings">
       <Card className="settings__user">
         <span className="settings__avatar" aria-hidden="true">
           ד
@@ -55,10 +57,16 @@ export default function SettingsPage() {
       <Card className="section">
         <h2>פרטיות ומידע</h2>
         <p className="muted">הפרטים שלך משמשים רק לבדיקת התאמה ולתיאום צפייה. אנחנו לא משתפים טלפון או מייל עם בעלי דירות בלי אישור שלך.</p>
+        <div>
+          <ListRow icon={ShieldCheck} title="מדיניות פרטיות" to="/privacy" />
+          <ListRow icon={PersonStanding} title="הצהרת נגישות" to="/accessibility" />
+        </div>
         <Button variant="secondary" icon={Trash2} full>
           מחיקת החשבון והמידע
         </Button>
       </Card>
+
+      </div>
 
       <Button to="/" variant="ghost" icon={LogOut} full className="settings__logout">
         התנתקות
