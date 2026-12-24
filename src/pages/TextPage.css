@@ -1,0 +1,8 @@
+.textpage { padding-block: var(--space-12) var(--space-section); }
+.tp-back { display: inline-flex; align-items: center; gap: var(--space-1); color: var(--color-primary); font-size: var(--text-meta); margin-bottom: var(--space-6); min-height: var(--touch-target); }
+.textpage h1 { font-size: var(--text-h2); line-height: var(--line-title); margin-bottom: var(--space-2); }
+.tp-body { margin-top: var(--space-8); display: grid; gap: var(--space-4); }
+.tp-body h2 { font-size: var(--text-number-small); margin-top: var(--space-4); }
+.tp-body p, .tp-body li { color: var(--color-text-soft); }
+.tp-body ul { margin: 0; padding-inline-start: var(--space-5); display: grid; gap: var(--space-2); }
+.tp-note { background: var(--color-tint); border-radius: var(--radius-card); padding: var(--space-4); font-size: var(--text-meta); }
