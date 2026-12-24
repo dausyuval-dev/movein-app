@@ -28,3 +28,9 @@ export const publishedSlots = [
 ]
 
 export const features = ['מעלית', 'חניה', 'מזגן', 'ממ"ד', 'מרפסת']
+
+export const candidates = [
+  { name: 'מאיה לוי', note: 'ערבות לחוזה', match: true },
+  { name: 'דניאל כהן', note: 'זוג, כניסה גמישה', match: true },
+  { name: 'יואב רז', note: 'כניסה רק באפריל', match: false },
+]

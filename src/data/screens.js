@@ -1,7 +1,7 @@
 /* The 26 screens from the lesson-5 design, grouped, with their URL. */
 export const SCREENS = [
   { group: 'כניסה והרשמה', items: [
-    [1, 'פתיחה', '/'],
+    [1, 'פתיחה', '/welcome'],
     [2, 'הרשמה והתחברות', '/auth'],
     [3, 'אימות מייל', '/auth/verify'],
     [4, 'בחירת תפקיד', '/auth/role'],

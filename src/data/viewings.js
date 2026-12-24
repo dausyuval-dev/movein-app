@@ -5,7 +5,7 @@ export const days = [
 ]
 
 export const slots = [
-  { id: 's1', time: '18:00', taken: 4, capacity: 10 },
+  { id: 's1', time: '18:00', taken: 6, capacity: 10 },
   { id: 's2', time: '18:30', taken: 3, capacity: 10 },
   { id: 's3', time: '19:00', taken: 1, capacity: 10 },
   { id: 's4', time: '19:30', taken: 2, capacity: 10 },
