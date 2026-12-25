@@ -15,3 +15,20 @@ export const roomSummary = [
 ]
 
 export const signedAt = { date: '01.02.2027', time: '09:32' }
+
+/* Move-out report of an earlier rental, compared with its move-in report */
+const entry = '01.12.2025'
+const exit = '30.11.2026'
+export const exitReport = {
+  id: 'r-08',
+  address: 'הרצל 48, דירה 7, גבעתיים',
+  renter: 'נועם לביא',
+  entry,
+  exit,
+  rooms: [
+    { name: 'סלון', img: photos.herzlLiving, changed: true, entry: { date: entry, condition: 'תקין' }, exit: { date: exit, condition: 'סימן חדש בקיר' }, note: 'שני חורי קידוח ליד החלון, שלא היו בדוח הכניסה.' },
+    { name: 'מטבח', img: photos.herzlKitchen, changed: false, entry: { date: entry, condition: 'בלאי סביר' }, exit: { date: exit, condition: 'בלאי סביר' } },
+    { name: 'חדר שינה', img: photos.herzlBedroom, changed: false, entry: { date: entry, condition: 'תקין' }, exit: { date: exit, condition: 'תקין' } },
+    { name: 'אמבטיה', img: photos.herzlBathroom, changed: false, entry: { date: entry, condition: 'תקין' }, exit: { date: exit, condition: 'תקין' } },
+  ],
+}

@@ -9,8 +9,15 @@ import panorama from '../assets/photos/panorama.jpg'
 import dining from '../assets/photos/dining.jpg'
 import livingCozy from '../assets/photos/living-cozy.jpg'
 import classic from '../assets/photos/apartment-classic.jpg'
+import herzlLiving from '../assets/photos/herzl-living.jpg'
+import herzlKitchen from '../assets/photos/herzl-kitchen.jpg'
+import herzlBedroom from '../assets/photos/herzl-bedroom.jpg'
+import herzlBathroom from '../assets/photos/herzl-bathroom.jpg'
 
-export const photos = { livingSun, kitchen, bedroom, livingWhite, brightRoom, panorama, dining, livingCozy, classic }
+export const photos = {
+  livingSun, kitchen, bedroom, livingWhite, brightRoom, panorama, dining, livingCozy, classic,
+  herzlLiving, herzlKitchen, herzlBedroom, herzlBathroom,
+}
 export const roomImages = { living: livingSun, kitchen, bedroom }
 
 const requirements = [

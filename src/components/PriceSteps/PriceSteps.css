@@ -1,0 +1,42 @@
+.price-steps {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.price-steps li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-4) 0;
+  border-bottom: var(--border-width) solid var(--color-divider);
+}
+
+.price-steps li:last-child {
+  border-bottom: 0;
+}
+
+.price-steps__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.price-steps b {
+  font-weight: var(--weight-medium);
+}
+
+.price-steps__price {
+  flex: none;
+  font-size: var(--text-price-small);
+  font-weight: var(--weight-price);
+  color: var(--color-success);
+}
+
+.price-steps__paid .price-steps__price {
+  font-size: var(--text-number);
+  color: var(--color-text);
+}

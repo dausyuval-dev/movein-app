@@ -26,7 +26,7 @@ export const SCREENS = [
     [17, 'פרסום 1: פרטים', '/listings/new/details'],
     [18, 'פרסום 2: צילום', '/listings/new/photos'],
     [19, 'פרסום 3: מועדים', '/listings/new/slots'],
-    [20, 'פרסום 4: תשלום', '/listings/new/payment'],
+    [20, 'פרסום 4: אישור', '/listings/new/confirm'],
     [21, 'הדירה פורסמה', '/listings/new/published'],
     [22, 'לוח בעל דירה', '/dashboard'],
   ] },
@@ -38,3 +38,9 @@ export const SCREENS = [
   ] },
 ]
 
+/* Screens added after lesson 5, with the new price model */
+export const NEW_SCREENS = [
+  ['דף הבית', '/'],
+  ['פתיחת דוח כניסה ותשלום', '/reports/new'],
+  ['דוח יציאה מול כניסה', '/reports/r-08/exit'],
+]

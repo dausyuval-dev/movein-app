@@ -1,0 +1,70 @@
+.before-after {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--card-padding);
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-hairline);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.before-after--changed {
+  border: var(--highlight-outline) solid var(--color-highlight);
+}
+
+.before-after__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.before-after__photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+.before-after figure {
+  margin: 0;
+}
+
+.before-after__photo {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  border-radius: var(--radius-input);
+  background: var(--color-tint);
+}
+
+.before-after__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Dummy data: the move-out photo is the same room from a little closer */
+.before-after__photo--exit img {
+  scale: 1.18;
+  transform-origin: 65% 60%;
+}
+
+.before-after__photo .photo-stamp {
+  position: absolute;
+  bottom: var(--space-2);
+  inset-inline-end: var(--space-2);
+}
+
+.before-after figcaption {
+  margin-top: var(--space-2);
+  font-size: var(--text-meta);
+}
+
+.before-after__note {
+  padding: var(--space-3);
+  border-radius: var(--radius-input);
+  background: var(--color-warning-50);
+  font-size: var(--text-meta);
+}

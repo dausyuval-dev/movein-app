@@ -17,16 +17,17 @@ export const TABS = {
 
 /* Home page sections shown in the top bar */
 export const SITE_NAV = [
-  { label: 'דירות', id: 'listings' },
-  { label: 'איך זה עובד', id: 'how' },
   { label: 'לבעלי דירות', id: 'dashboard' },
-  { label: 'מחירים', id: 'pricing' },
+  { label: 'דוח מצב', id: 'report' },
+  { label: 'מחיר', id: 'pricing' },
+  { label: 'איך זה עובד', id: 'how' },
+  { label: 'מחפשים דירה', id: 'listings' },
   { label: 'שאלות נפוצות', id: 'faq' },
 ]
 
 export const FOOTER_COLS = [
+  { title: 'לבעלי דירות', links: [['פרסום דירה בחינם', '/listings/new/details'], ['הדירות שלי', '/dashboard'], ['דוח כניסה ויציאה', '#report'], ['מחיר', '#pricing']] },
   { title: 'לשוכרים', links: [['חיפוש דירות', '/search'], ['איך קובעים צפייה', '#booking'], ['פרופיל התאמה', '/me/profile'], ['הצפיות שלי', '/me/viewings']] },
-  { title: 'לבעלי דירות', links: [['פרסום דירה', '/listings/new/details'], ['לוח בעל דירה', '/dashboard'], ['דוח מצב', '/reports/r-12'], ['מחירים', '#pricing']] },
   { title: 'אמון ופרטיות', links: [['איך מאמתים מודעה', '#verify'], ['מדיניות פרטיות', '/privacy'], ['הצהרת נגישות', '/accessibility'], ['תנאי שימוש', '/terms']] },
   { title: 'MoveIn', links: [['כניסה והרשמה', '/welcome'], ['שאלות נפוצות', '#faq'], ['כל 26 המסכים', '/screens']] },
 ]
