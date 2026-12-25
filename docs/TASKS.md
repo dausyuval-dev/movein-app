@@ -18,6 +18,10 @@
 | 14 | One Navbar + Footer for home page and app, desktop side panels | done |
 | 15 | Photos instead of illustrations, one data source for all listings | done |
 | 16 | Accessibility pass: skip link, 44px targets, one h1, page titles | done |
+| 17 | New price model: free publishing, 99 ₪ only for the report (`data/pricing.js`) | done |
+| 18 | Home page speaks to landlords first, with a clear path for renters | done |
+| 19 | New screens: open report + payment, move-out comparison | done |
+| 20 | Dashboard: choose a renter, second apartment, add an apartment | done |
 
 ## Routes
 | URL | Page component | Screen # |
@@ -40,8 +44,10 @@
 | /me/viewings | MyViewingsPage | tab |
 | /dashboard (?state=empty) | DashboardPage | 22 / 16 |
 | /dashboard/questions | QuestionsPage | tab |
-| /listings/new/:step (details / photos / slots / payment) | PublishPage | 17–20 |
+| /listings/new/:step (details / photos / slots / confirm) | PublishPage | 17–20 |
 | /listings/new/published | PublishedPage | 21 |
+| /reports/new | OpenReportPage | open report + payment (new) |
+| /reports/r-08/exit | ExitReportPage | move-out comparison (new) |
 | /reports/:id/room | ReportRoomPage | 23 |
 | /reports/:id | ReportSummaryPage | 24 |
 | /reports/:id/locked | ReportLockedPage | 25 |

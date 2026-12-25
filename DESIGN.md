@@ -115,3 +115,6 @@ Why: lesson 5 designed 26 mobile screens. While building, a home page that expla
 - **Translucency**: photo stamp and the top bar while scrolling.
 - **Motion**: fade-in on scroll and bars that draw once, home page only. Everything is off under `prefers-reduced-motion`.
 - **Copy**: no invented testimonials. Personas are labelled as personas, sample data is labelled as sample data.
+- **Price model (25.12.2026)**: publishing is free and the only payment moved from publish step 4 to opening the move-in report. Step 4 keeps its place and becomes "אישור". Zero prices are green, the one real price is navy and larger (`PriceSteps`).
+- **Before / after** (`BeforeAfter`): move-in photo on the right, move-out photo on the left, each with its date stamp. A room that changed gets the highlight outline and one sentence in words. The report states facts and never says who should pay.
+- **Voice**: the home page speaks to the landlord first. Renters get their own button in the hero, their own section and the word "חינם".

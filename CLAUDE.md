@@ -38,4 +38,5 @@ src/
 8. Accessibility: touch targets ≥ 44px, labels above inputs, visible focus ring, errors with text + icon, one `h1` per page, reduced motion respected.
 9. Small steps: one component or page per task, check in the browser (`npm run dev`), then `git commit`.
 10. New page → add its route in `App.jsx`, a row in `docs/TASKS.md` route table, and a link in `/screens`.
-11. Copy: specific and credible. No invented testimonials or numbers, no third-party brand in headlines.
+11. **Prices only from `src/data/pricing.js`.** Publishing, screening and viewings are free, renters never pay, the landlord pays once when opening the report. Never write a price inside a component.
+12. Copy: specific and credible. No invented testimonials or numbers, no third-party brand in headlines.
