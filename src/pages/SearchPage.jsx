@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { ChevronDown, Link2, RefreshCw, BellPlus, ShieldCheck, WifiOff } from 'lucide-react'
+import { ChevronDown, RefreshCw, BellPlus, ShieldCheck, WifiOff } from 'lucide-react'
 import SearchBar from '../components/SearchBar/SearchBar'
 import ListingCard from '../components/ListingCard/ListingCard'
 import EmptyState from '../components/EmptyState/EmptyState'
@@ -37,7 +37,6 @@ export default function SearchPage() {
         {!state && <SearchBar />}
 
         {!state && <FilterChips />}
-        {!state && <YadLinkCard />}
       </div>
 
       {state === 'loading' && <LoadingResults />}
@@ -99,26 +98,6 @@ function FilterChips() {
         </button>
       ))}
     </div>
-  )
-}
-
-function YadLinkCard() {
-  return (
-    <Card className="search__link">
-      <p className="search__link-title">
-        <Link2 size={18} strokeWidth={1.5} aria-hidden="true" />
-        קיבלת לינק ממודעה ביד2? אפשר להדביק כאן
-      </p>
-      <div className="search__link-row">
-        <label htmlFor="yad2" className="sr-only">
-          לינק למודעה
-        </label>
-        <input id="yad2" dir="ltr" placeholder="https://yad2.co.il/item/..." className="search__link-input" />
-        <Button to="/l/bialik-12" size="small">
-          פתיחה
-        </Button>
-      </div>
-    </Card>
   )
 }
 
