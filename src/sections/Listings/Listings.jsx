@@ -10,9 +10,9 @@ export function Listings() {
     <section className="lp-section" id="listings">
       <div className="wrap">
         <SectionHead
-          eyebrow="דירות מאומתות"
+          eyebrow="מחפשים דירה? לשוכרים הכול חינם"
           title={<>דירות אמיתיות,<br />בתמונות שצולמו במקום</>}
-          side="כל תמונה צולמה בתוך האפליקציה, ותאריך הצילום מופיע עליה. מה שרואים זה מה שמקבלים, ואפשר לקבוע צפייה ישר מהכרטיס."
+          side="כל תמונה צולמה בתוך האפליקציה, ותאריך הצילום מופיע עליה. מה שרואים זה מה שמקבלים, וקובעים צפייה בלי טלפונים ובלי דמי תיווך."
         />
         <div className="listings-grid">
           {listings.map((l, i) => (
@@ -20,7 +20,8 @@ export function Listings() {
           ))}
         </div>
         <div className="btn-row center listings-more">
-          <Button to="/search" variant="secondary">לכל הדירות</Button>
+          <Button to="/search">לכל הדירות</Button>
+          <Button to="/me/profile" variant="secondary">יצירת פרופיל התאמה</Button>
         </div>
         <p className="sample-note center">דירות לדוגמה. התמונות להמחשה בלבד.</p>
       </div>

@@ -9,16 +9,16 @@ import PhotoStamp from '../../components/PhotoStamp/PhotoStamp'
 import { photos } from '../../data/listings'
 
 const TABS = [
+  { id: 'dash', label: 'לוח בעל הדירה', icon: Users },
   { id: 'listing', label: 'מודעה מאומתת', icon: BadgeCheck },
   { id: 'booking', label: 'קביעת צפייה', icon: CalendarDays },
-  { id: 'dash', label: 'לוח בעל הדירה', icon: Users },
   { id: 'report', label: 'דוח מצב חתום', icon: ClipboardCheck },
   { id: 'chat', label: 'שאלות על הדירה', icon: MessageCircle },
 ]
 
 /* Product preview with 5 tabs (user-controlled, no auto-rotation) */
 export function ProductWindow() {
-  const [tab, setTab] = useState('listing')
+  const [tab, setTab] = useState('dash')
   return (
     <div className="pw">
       <div className="pw-tabs" role="tablist" aria-label="תצוגת המוצר">
@@ -30,15 +30,15 @@ export function ProductWindow() {
       </div>
       <div className="pw-body">
         <aside className="pw-side">
-          <div className="row-between"><b>המסלול של מאיה</b><span className="live-dot">מחובר</span></div>
-          <div className="pw-bubble">ראיתי דירת 3 חדרים ברמת גן. אפשר לראות אותה השבוע?</div>
+          <div className="row-between"><b>המסלול של אבי</b><span className="live-dot">מחובר</span></div>
+          <div className="pw-bubble">יש לי דירת 3 חדרים ברמת גן, פנויה מפברואר. מאיפה מתחילים?</div>
           <p className="pw-note">MoveIn דואגת לכל השאר:</p>
           <ul className="pw-steps">
-            {['תמונות שצולמו באפליקציה', 'בדיקת התאמה לפרופיל', 'צפייה קבוצתית ביום ה׳', 'כתובת מלאה אחרי קביעה'].map((s) => (
+            {['צילום מאומת ופרסום בחינם', 'סינון לפי הדרישות שלך', 'ערב צפייה אחד, יום ה׳', 'דוח כניסה חתום עם השוכר'].map((s) => (
               <li key={s}><Check size={12} strokeWidth={3} /> {s}</li>
             ))}
           </ul>
-          <div className="pw-input">אפשר לשאול אם יש חניה...</div>
+          <div className="pw-input">תשובה אחת לכל המתעניינים...</div>
         </aside>
         <div className="pw-canvas" key={tab} role="tabpanel">
           {tab === 'listing' && <MockListing />}

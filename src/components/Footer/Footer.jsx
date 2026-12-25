@@ -17,7 +17,7 @@ export default function Footer({ site = false, tabs }) {
             <div className="footer__top">
               <div className="footer__brand">
                 <Logo dark />
-                <p>שכירות ישירה בין שוכרים לבעלי דירות פרטיים. מודעות מאומתות, צפיות קבוצתיות ודוח מצב חתום.</p>
+                <p>שכירות ישירה בין בעלי דירות פרטיים לשוכרים. פרסום בחינם, צפיות קבוצתיות ודוח כניסה חתום.</p>
               </div>
               <div className="footer__cols">
                 {FOOTER_COLS.map((c) => (

@@ -3,12 +3,12 @@ import { Reveal } from '../../components/Reveal/Reveal'
 import './TrustStrip.css'
 
 const items = [
-  [BadgeCheck, 'תמונות מאומתות', 'צולמו באפליקציה, עם חותמת זמן'],
-  [Lock, 'כתובת מוגנת', 'נחשפת רק אחרי קביעת צפייה'],
   [Link2, 'לינק אחד לכל ערוץ', 'כל מודעה מובילה לאותו עמוד'],
+  [Users, 'סינון לפני הצפייה', 'רק מי שמתאים מגיע לרשימה'],
   [Eye, 'צפייה קבוצתית', 'עד 10 מתעניינים, בלי תיאומים'],
-  [ClipboardCheck, 'דוח מצב חתום', 'מצב הדירה נשמר וננעל'],
-  [Users, 'בלי מתווך', 'חוזה ישיר מול בעל הדירה'],
+  [Lock, 'כתובת מוגנת', 'נחשפת רק אחרי קביעת צפייה'],
+  [BadgeCheck, 'תמונות מאומתות', 'צולמו במקום, עם חותמת זמן'],
+  [ClipboardCheck, 'דוח כניסה ויציאה', 'חתום, נעול, עם השוואה'],
 ]
 
 export function TrustStrip() {
@@ -16,7 +16,7 @@ export function TrustStrip() {
     <section className="trust" aria-label="למה MoveIn">
       <div className="wrap trust-row">
         <Reveal className="trust-head">
-          <h2 className="trust-title"><span className="blue">0 ₪</span> דמי תיווך,<br />שקיפות מלאה לשני הצדדים</h2>
+          <h2 className="trust-title"><span className="blue">0 ₪</span> עד שיש שוכר,<br />ובלי אחוזים משכר הדירה</h2>
         </Reveal>
         <div className="trust-grid">
           {items.map(([Icon, t, d], i) => (

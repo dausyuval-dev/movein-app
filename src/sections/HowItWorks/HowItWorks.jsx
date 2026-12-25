@@ -3,13 +3,14 @@ import { Copy } from 'lucide-react'
 import { SectionHead } from '../../components/SectionHead/SectionHead'
 import Button from '../../components/Button/Button'
 import Num from '../../components/Num/Num'
+import { REPORT_PRICE } from '../../data/pricing'
 import './HowItWorks.css'
 
 const data = {
   landlord: [
     ['מצלמים את הדירה', 'וידאו קצר ושלוש תמונות מתוך האפליקציה. התאריך נשמר בשרת.', 'סלון · מטבח · חדר שינה · וידאו'],
-    ['בוחרים מועדים ושאלות סינון', 'מועד אחד או כמה, עד 10 אנשים בכל אחד, ועוד 2 עד 3 שאלות סינון.', 'יום ה׳ 17.12 · 18:00 · 10 מקומות'],
-    ['משתפים לינק אחד', 'משלמים פעם אחת, מעתיקים את הלינק ומוסיפים אותו לכל מודעה קיימת. אפשר גם QR לשלט בבניין.', 'movein.co.il/l/bialik-12'],
+    ['מפרסמים ומשתפים לינק', 'בוחרים מועד צפייה ושאלות סינון, ומוסיפים את הלינק לכל מודעה קיימת. הפרסום בחינם.', 'movein.co.il/l/bialik-12'],
+    ['בוחרים שוכר ופותחים דוח כניסה', `רק עכשיו משלמים ${REPORT_PRICE} ₪, פעם אחת. ביציאה הדוח מראה מה השתנה.`, 'דוח כניסה · נחתם וננעל'],
   ],
   renter: [
     ['מוצאים דירה', 'בחיפוש של MoveIn, או דרך לינק שמופיע במודעה שראיתם. לא צריך להירשם כדי להסתכל.', 'movein.co.il/l/bialik-12'],
@@ -48,7 +49,7 @@ export function HowItWorks() {
             </div>
             <div className="btn-row">
               <Button to="/welcome" variant="secondary">הרשמה</Button>
-              <Button to={who === 'landlord' ? '/listings/new/details' : '/search'}>{who === 'landlord' ? 'פרסום דירה' : 'חיפוש דירה'}</Button>
+              <Button to={who === 'landlord' ? '/listings/new/details' : '/search'}>{who === 'landlord' ? 'פרסום דירה בחינם' : 'חיפוש דירה'}</Button>
             </div>
           </div>
         </div>

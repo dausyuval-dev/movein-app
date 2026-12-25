@@ -4,7 +4,7 @@ import Num from '../../components/Num/Num'
 import { personas } from '../../data/site'
 import './Personas.css'
 
-/* Use scenarios from product planning (not real customers) */
+/* Use scenarios from product planning (not real customers), landlords first */
 export function Personas() {
   const [act, setAct] = useState(0)
   return (
