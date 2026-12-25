@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Navigate, useParams } from 'react-router-dom'
-import { Lock, Check, Video, X, Plus, Lightbulb, CalendarDays, Trash2, CirclePlus, MessageSquare, CircleCheck, Circle, CreditCard, ArrowLeft } from 'lucide-react'
+import { Check, Video, X, Plus, Lightbulb, CalendarDays, Trash2, CirclePlus, MessageSquare, ArrowLeft } from 'lucide-react'
 import Stepper from '../components/Stepper/Stepper'
 import TextField from '../components/TextField/TextField'
 import Card from '../components/Card/Card'
@@ -11,13 +11,14 @@ import Counter from '../components/Counter/Counter'
 import CheckList from '../components/CheckList/CheckList'
 import PhotoStamp from '../components/PhotoStamp/PhotoStamp'
 import Button from '../components/Button/Button'
+import PriceSteps from '../components/PriceSteps/PriceSteps'
 import BottomAction from '../components/BottomAction/BottomAction'
 import Num from '../components/Num/Num'
-import { publishSteps, plans, publishedSlots, features } from '../data/landlord'
-import { roomImages } from '../data/listings'
+import { publishSteps, publishedSlots, features } from '../data/landlord'
+import { listing, roomImages } from '../data/listings'
 import './PublishPage.css'
 
-const STEP_IDS = ['details', 'photos', 'slots', 'payment']
+const STEP_IDS = ['details', 'photos', 'slots', 'confirm']
 const pubDays = [
   { id: 'thu', label: "ה'", date: '17.12' },
   { id: 'fri', label: "ו'", date: '18.12' },
@@ -31,16 +32,16 @@ export default function PublishPage() {
   const index = STEP_IDS.indexOf(step)
   if (index === -1) return <Navigate to="/listings/new/details" replace />
 
-  const content = [<Details key="d" />, <Photos key="p" />, <Slots key="s" />, <Payment key="pay" />][index]
+  const content = [<Details key="d" />, <Photos key="p" />, <Slots key="s" />, <Confirm key="c" />][index]
   const next = index < 3 ? `/listings/new/${STEP_IDS[index + 1]}` : '/listings/new/published'
-  const cta = ['המשך לצילום', 'המשך למועדים', 'המשך לתשלום', 'תשלום ופרסום'][index]
+  const cta = ['המשך לצילום', 'המשך למועדים', 'המשך לאישור', 'פרסום בחינם'][index]
 
   return (
     <>
       <Stepper steps={publishSteps.map((s, i) => `${s} ${i === index ? i + 1 : ''}`.trim())} current={index} />
       {content}
       <BottomAction>
-        <Button to={next} icon={index === 3 ? Lock : ArrowLeft} full>
+        <Button to={next} icon={index === 3 ? Check : ArrowLeft} full>
           {cta}
         </Button>
       </BottomAction>
@@ -137,7 +138,7 @@ function Photos() {
 
         <Card className="publish__tip" flat>
           <IconTile icon={Lightbulb} />
-          <p className="muted">טיפ: צלמו באור יום עם תריסים פתוחים. התאריך מוטבע אוטומטית ומעלה את המקום שלכם בחיפוש.</p>
+          <p className="muted">טיפ: צלמו באור יום עם תריסים פתוחים. התאריך מוטבע אוטומטית, והשוכרים רואים שהתמונות עדכניות.</p>
         </Card>
       </div>
     </>
@@ -197,45 +198,35 @@ function Slots() {
   )
 }
 
-function Payment() {
-  const [plan, setPlan] = useState('plus')
+/* Last step: check the listing and publish. Publishing is free; the price model is shown in full. */
+function Confirm() {
   return (
     <>
-      <div className="publish__pay-title">
-        <div className="page-title">
-          <h1>בחירת מסלול ופרסום</h1>
-          <p className="muted">תשלום חד-פעמי, בלי עמלת תיווך</p>
-        </div>
-        <IconTile icon={CreditCard} size="large" />
+      <div className="page-title">
+        <h1>בדיקה אחרונה ופרסום</h1>
+        <p className="muted">הפרסום בחינם, ואין צורך בכרטיס אשראי</p>
       </div>
-      <div className="stack" role="radiogroup" aria-label="מסלול">
-        {plans.map((p) => {
-          const on = plan === p.id
-          return (
-            <button key={p.id} type="button" role="radio" aria-checked={on} className={`publish__plan ${on ? 'publish__plan--on' : ''}`} onClick={() => setPlan(p.id)}>
-              <span className="publish__plan-head">
-                {on ? <CircleCheck size={22} strokeWidth={1.5} className="publish__plan-check" /> : <Circle size={22} strokeWidth={1.5} className="publish__plan-radio" />}
-                <span className="publish__plan-name">
-                  <span>{p.name}</span>
-                  <span className="muted">{p.note}</span>
-                </span>
-                <Num className="publish__plan-price">{p.price} ₪</Num>
-              </span>
-              {on && p.features.length > 0 && <CheckList items={p.features} />}
-            </button>
-          )
-        })}
-
-        <Card className="stack">
+      <div className="stack">
+        <Card className="publish__review">
+          <img src={listing.photos[0].src} alt="" />
+          <div className="publish__slot-text">
+            <h2>ביאליק 12, רמת גן</h2>
+            <p className="muted">
+              <Num>{listing.rooms}</Num> חדרים · <Num>{listing.price} ₪</Num> · כניסה <Num>{listing.entryDate}</Num>
+            </p>
+          </div>
+        </Card>
+        <Card>
+          <CheckList items={['סרטון ו-3 תמונות עם תאריך צילום', '3 דרישות סינון לשוכרים', `${publishedSlots.length} מועדי צפייה קבוצתית`, 'הכתובת המלאה מוסתרת עד קביעת צפייה']} />
+        </Card>
+        <Card>
           <div className="section-head">
-            <h2>פרטי תשלום</h2>
-            <Tag tone="neutral">תשלום דמו לצורכי הקורס</Tag>
+            <h2>כמה זה עולה</h2>
+            <Tag tone="success">
+              היום <Num>0 ₪</Num>
+            </Tag>
           </div>
-          <TextField id="card" label="מספר כרטיס" defaultValue="•••• 1924" dir="ltr" />
-          <div className="publish__row2">
-            <TextField id="exp" label="תוקף" defaultValue="08/28" dir="ltr" />
-            <TextField id="cvv" label="CVV" defaultValue="•••" dir="ltr" />
-          </div>
+          <PriceSteps />
         </Card>
       </div>
     </>

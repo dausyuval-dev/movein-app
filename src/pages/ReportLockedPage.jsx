@@ -1,4 +1,6 @@
-import { ShieldCheck, FileDown } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { ShieldCheck, FileDown, GitCompareArrows } from 'lucide-react'
+import Card from '../components/Card/Card'
 import HeroImage from '../components/HeroImage/HeroImage'
 import StatRow from '../components/StatRow/StatRow'
 import Button from '../components/Button/Button'
@@ -32,6 +34,14 @@ export default function ReportLockedPage() {
           <IconTile icon={ShieldCheck} tone="success" />
           <p>הדוח נעול עם חותמת זמן דיגיטלית ואינו ניתן לשינוי. עותק נשלח לשני הצדדים.</p>
         </div>
+        <Card className="report__next">
+          <IconTile icon={GitCompareArrows} />
+          <div>
+            <h2>בסוף השכירות: דוח יציאה</h2>
+            <p className="muted">כלול במחיר. מצלמים שוב את אותם חדרים ורואים מה השתנה.</p>
+            <Link to="/reports/r-08/exit">דוגמה לדוח יציאה</Link>
+          </div>
+        </Card>
       </div>
 
       <BottomAction>

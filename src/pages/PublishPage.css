@@ -135,55 +135,17 @@
   gap: var(--space-2);
 }
 
-.publish__pay-title {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: var(--space-3);
-}
-
-.publish__plan {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  width: 100%;
-  padding: var(--card-padding);
-  text-align: start;
-  background: var(--color-surface);
-  border: var(--border-width) solid var(--color-hairline);
-  border-radius: var(--radius-card);
-  box-shadow: var(--shadow-card);
-  cursor: pointer;
-}
-
-.publish__plan--on {
-  border: var(--highlight-outline) solid var(--color-primary);
-}
-
-.publish__plan-head {
+.publish__review {
   display: flex;
   align-items: center;
   gap: var(--space-3);
 }
 
-.publish__plan-name {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  font-weight: var(--weight-medium);
-}
-
-.publish__plan-price {
-  font-size: var(--text-price-small);
-  font-weight: var(--weight-price);
-}
-
-.publish__plan-check {
-  color: var(--color-primary);
-}
-
-.publish__plan-radio {
-  color: var(--color-text-muted);
+.publish__review img {
+  width: var(--hero-icon);
+  height: calc(var(--hero-icon) * 0.7);
+  object-fit: cover;
+  border-radius: var(--radius-input);
 }
 
 /* Larger touch area than the visible circle */

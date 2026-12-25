@@ -1,6 +1,6 @@
-import { useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { useState } from 'react'
-import { Plus, CalendarDays, Users } from 'lucide-react'
+import { Plus, CalendarDays, GitCompareArrows, Users } from 'lucide-react'
 import StatRow from '../components/StatRow/StatRow'
 import QuestionItem from '../components/QuestionItem/QuestionItem'
 import HeroImage from '../components/HeroImage/HeroImage'
@@ -9,7 +9,8 @@ import Tag from '../components/Tag/Tag'
 import CopyButton from '../components/CopyButton/CopyButton'
 import Button from '../components/Button/Button'
 import Num from '../components/Num/Num'
-import { stats, questions, candidates } from '../data/landlord'
+import { stats, questions, candidates, pastRental } from '../data/landlord'
+import { REPORT_PRICE } from '../data/pricing'
 import { listing, roomImages } from '../data/listings'
 import house from '../assets/img/3d-house.svg'
 import './DashboardPage.css'
@@ -22,11 +23,19 @@ export default function DashboardPage() {
 
 function ActiveDashboard() {
   const [showCandidates, setShowCandidates] = useState(false)
+  const [chosen, setChosen] = useState(null)
   return (
     <div className="dash">
-      <div className="page-title">
-        <h1>הדירות שלי</h1>
-        <p className="muted">דירה אחת פעילה</p>
+      <div className="dash__head">
+        <div className="page-title">
+          <h1>הדירות שלי</h1>
+          <p className="muted">
+            <Num>2</Num> דירות · אחת מפורסמת, אחת התפנתה
+          </p>
+        </div>
+        <Button to="/listings/new/details" size="small" icon={Plus}>
+          הוספת דירה
+        </Button>
       </div>
 
       <div className="dash__grid">
@@ -69,16 +78,61 @@ function ActiveDashboard() {
                     <span className="dash__listing-text">
                       {c.name} <span className="muted">· {c.note}</span>
                     </span>
-                    <Tag tone={c.match ? 'success' : 'neutral'}>{c.match ? 'מתאים' : 'לא מתאים'}</Tag>
+                    {c.match ? (
+                      <Button size="small" variant={chosen === c.name ? 'primary' : 'secondary'} aria-pressed={chosen === c.name} aria-label={`בחירה ב${c.name}`} onClick={() => setChosen(chosen === c.name ? null : c.name)}>
+                        {chosen === c.name ? 'נבחר' : 'בחירה'}
+                      </Button>
+                    ) : (
+                      <Tag tone="neutral">לא מתאים</Tag>
+                    )}
                   </li>
                 ))}
               </ul>
             )}
+            <div className="dash__report">
+              <div className="dash__listing-text">
+                <h3>{chosen ? `בחרת שוכר: ${chosen}` : 'מצאת שוכר?'}</h3>
+                <p className="muted">
+                  דוח כניסה חתום · <Num>{REPORT_PRICE} ₪</Num> פעם אחת, דוח יציאה כלול
+                </p>
+              </div>
+              <Button to={chosen ? `/reports/new?renter=${encodeURIComponent(chosen)}` : '/reports/new'} size="small" variant={chosen ? 'primary' : 'secondary'}>
+                פתיחת דוח
+              </Button>
+            </div>
           </Card>
 
-          <Button to="/listings/new/details" variant="secondary" icon={Plus} full>
-            פרסום דירה נוספת
-          </Button>
+          <Card className="dash__listing">
+            <div className="dash__listing-head">
+              <img src={pastRental.photo} alt="" />
+              <div className="dash__listing-text">
+                <h2>{pastRental.title}</h2>
+                <p className="muted">
+                  <Num>{pastRental.rooms}</Num> חדרים · <Num>{pastRental.price} ₪</Num>
+                </p>
+              </div>
+              <Tag tone="neutral">התפנתה</Tag>
+            </div>
+            <p className="muted">
+              השכירות הסתיימה ב-<Num>{pastRental.ended}</Num>. דוח היציאה נחתם ומוכן.
+            </p>
+            <div className="dash__actions">
+              <Button to={pastRental.reportUrl} size="small" variant="secondary" icon={GitCompareArrows}>
+                כניסה מול יציאה
+              </Button>
+              <Button to="/listings/new/details" size="small">
+                פרסום מחדש
+              </Button>
+            </div>
+          </Card>
+
+          <Link to="/listings/new/details" className="dash__add">
+            <Plus size={20} strokeWidth={1.5} aria-hidden="true" />
+            <span>
+              <b>הוספת דירה להשכרה</b>
+              <span className="muted">הפרסום בחינם, גם לדירה השנייה והשלישית</span>
+            </span>
+          </Link>
         </div>
 
         <section className="stack">
@@ -108,7 +162,7 @@ function EmptyDashboard() {
       <HeroImage src={house} size="large" />
       <div className="dash__empty-title">
         <h1>עוד אין לך דירה מפורסמת</h1>
-        <p className="muted">פרסום ישיר לשוכרים מאומתים · בלי מתווכים</p>
+        <p className="muted">הפרסום בחינם. משלמים רק אחרי שמצאתם שוכר</p>
       </div>
       <ol className="dash__steps">
         {steps.map((s, i) => (
@@ -124,7 +178,7 @@ function EmptyDashboard() {
         ))}
       </ol>
       <Button to="/listings/new/details" icon={Plus} full>
-        פרסום דירה ראשונה
+        פרסום דירה ראשונה, בחינם
       </Button>
     </div>
   )

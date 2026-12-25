@@ -151,3 +151,48 @@
 .report__zoom--end {
   transform-origin: 10% 25%;
 }
+
+/* After locking: what happens at move-out */
+.report__next {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.report__next a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+}
+
+/* Opening a report: who, what is included, one payment */
+.report__who {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.report__who img {
+  width: var(--hero-icon);
+  height: calc(var(--hero-icon) * 0.7);
+  object-fit: cover;
+  border-radius: var(--radius-input);
+}
+
+.report__card-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+.report__compare {
+  display: grid;
+  gap: var(--gap-cards);
+}
+
+@media (min-width: 720px) {
+  .report__compare {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}

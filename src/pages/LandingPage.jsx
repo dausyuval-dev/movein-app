@@ -14,7 +14,8 @@ import { Personas } from '../sections/Personas/Personas'
 import { Faq } from '../sections/Faq/Faq'
 import { ClosingCta } from '../sections/ClosingCta/ClosingCta'
 
-/* Home page: 13 sections, one component each. Buttons lead into the app screens. */
+/* Home page: 13 sections, one component each. Speaks to the landlord first (publish, screen,
+   report, price), then to the renter (listings, verification, bot). Buttons lead into the app. */
 export default function LandingPage() {
   const { state } = useLocation()
   useEffect(() => {
@@ -24,14 +25,14 @@ export default function LandingPage() {
     <>
       <Hero />
       <TrustStrip />
+      <Dashboard />
+      <Booking />
+      <Report />
+      <Pricing />
+      <HowItWorks />
       <Listings />
       <Verification />
-      <Booking />
-      <Dashboard />
       <AskBot />
-      <Report />
-      <HowItWorks />
-      <Pricing />
       <Personas />
       <Faq />
       <ClosingCta />

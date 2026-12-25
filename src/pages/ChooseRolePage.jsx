@@ -8,7 +8,7 @@ import './ChooseRolePage.css'
 
 const roles = [
   { id: 'renter', title: 'אני מחפש דירה', text: 'גלישה, שאלות לבוט וקביעת צפייה', tag: 'חינם', tone: 'success', icon: Search, next: '/me/profile' },
-  { id: 'landlord', title: 'אני משכיר דירה', text: 'פרסום ישיר וסינון אוטומטי', tag: 'תשלום חד-פעמי לפרסום', tone: 'tint', icon: KeyRound, next: '/dashboard?state=empty' },
+  { id: 'landlord', title: 'אני משכיר דירה', text: 'פרסום ישיר וסינון אוטומטי', tag: 'פרסום בחינם', tone: 'success', icon: KeyRound, next: '/dashboard?state=empty' },
 ]
 
 /* Screen 4 – choose role (can be changed later in settings) */

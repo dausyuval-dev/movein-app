@@ -1,4 +1,4 @@
-import { Share2, Check } from 'lucide-react'
+import { Share2, Check, Plus } from 'lucide-react'
 import Stepper from '../components/Stepper/Stepper'
 import HeroImage from '../components/HeroImage/HeroImage'
 import Card from '../components/Card/Card'
@@ -16,7 +16,7 @@ export default function PublishedPage() {
       <Stepper steps={publishSteps} current={4} />
       <HeroImage src={house} />
       <div className="published__title">
-        <h1>הדירה פורסמה</h1>
+        <h1>הדירה פורסמה, בחינם</h1>
         <p className="muted">ביאליק 12, רמת גן · זמינה עכשיו לשוכרים</p>
       </div>
 
@@ -45,6 +45,9 @@ export default function PublishedPage() {
         </Button>
         <Button to="/dashboard" variant="secondary" full>
           ללוח הבקרה
+        </Button>
+        <Button to="/listings/new/details" variant="ghost" icon={Plus} full>
+          הוספת דירה נוספת
         </Button>
       </BottomAction>
     </div>

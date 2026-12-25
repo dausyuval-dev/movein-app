@@ -72,7 +72,7 @@ export default function Navbar({ site = false, tabs, back = false, context }) {
           )}
           {tabs === 'landlord' && (
             <Button to="/listings/new/details" size="small" className="navbar__wide-only">
-              פרסום דירה
+              הוספת דירה
             </Button>
           )}
           <Logo />

@@ -128,3 +128,47 @@
     margin: 0 auto;
   }
 }
+
+.dash__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+/* Desktop: the same button is already in the top bar */
+@media (min-width: 1024px) {
+  .dash__head .btn {
+    display: none;
+  }
+}
+
+.dash__report {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: var(--border-width) solid var(--color-divider);
+}
+
+.dash__report .btn {
+  flex: none;
+}
+
+.dash__add {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border: var(--highlight-outline) dashed var(--color-line-dashed);
+  border-radius: var(--radius-card);
+}
+
+.dash__add > span {
+  display: flex;
+  flex-direction: column;
+}
+
+.dash__add b {
+  font-weight: var(--weight-medium);
+}

@@ -1,4 +1,4 @@
-import { Routes, Route, useParams } from 'react-router-dom'
+import { Navigate, Routes, Route, useParams } from 'react-router-dom'
 import AppLayout from './components/AppLayout/AppLayout'
 
 import SidePanel from './components/SidePanel/SidePanel'
@@ -25,6 +25,8 @@ import DashboardPage from './pages/DashboardPage'
 import QuestionsPage from './pages/QuestionsPage'
 import PublishPage from './pages/PublishPage'
 import PublishedPage from './pages/PublishedPage'
+import OpenReportPage from './pages/OpenReportPage'
+import ExitReportPage from './pages/ExitReportPage'
 import ReportRoomPage from './pages/ReportRoomPage'
 import ReportSummaryPage from './pages/ReportSummaryPage'
 import ReportLockedPage from './pages/ReportLockedPage'
@@ -61,7 +63,7 @@ const publishPanel = (
   <SidePanel
     photo={photos.livingSun}
     title="מודעה אחת, לינק אחד לכל ערוץ"
-    points={['סינון אוטומטי לפי הדרישות שלך', 'ערב צפייה אחד במקום עשרות שיחות', 'הכתובת נחשפת רק למי שקבע']}
+    points={['הפרסום בחינם', 'סינון אוטומטי לפי הדרישות שלך', 'ערב צפייה אחד במקום עשרות שיחות']}
     stamp={{ date: '02.12', time: '10:43' }}
   />
 )
@@ -71,6 +73,14 @@ const reportPanel = (
     title="מתעדים בכניסה, רגועים ביציאה"
     points={['תאריך ושעה על כל תמונה', 'שני הצדדים חותמים', 'אחרי החתימה הדוח ננעל']}
     stamp={{ date: '01.02', time: '09:19' }}
+  />
+)
+const openReportPanel = (
+  <SidePanel
+    photo={photos.kitchen}
+    title="חינם עד שיש שוכר. מכאן, הכול מתועד"
+    points={['הפרסום והצפיות היו בחינם', 'השוכר לא משלם על הדוח', 'דוח היציאה כבר כלול']}
+    stamp={{ date: '01.02', time: '09:14' }}
   />
 )
 const viewingsPanel = <SidePanel photo={photos.panorama} title="הצפייה הבאה שלך כבר ביומן" points={['תזכורת במייל יום לפני', 'הכתובת המלאה מחכה לך', 'אפשר לבטל ולפנות מקום']} />
@@ -105,9 +115,12 @@ export default function App() {
       <Route path="/dashboard" element={page(<DashboardPage />, { tabs: 'landlord', width: 'wide' })} />
       <Route path="/dashboard/questions" element={page(<QuestionsPage />, { tabs: 'landlord', aside: questionsPanel })} />
       <Route path="/listings/new/published" element={page(<PublishedPage />, { aside: publishPanel })} />
+      <Route path="/listings/new/payment" element={<Navigate to="/listings/new/confirm" replace />} />
       <Route path="/listings/new/:step" element={page(<PublishPage />, { back: true, context: 'פרסום דירה חדשה', aside: publishPanel })} />
 
-      {/* Move-in condition report – screens 23–25 */}
+      {/* Condition report – opening and payment, screens 23–25, move-out comparison */}
+      <Route path="/reports/new" element={page(<OpenReportPage />, { back: '/dashboard', context: 'דוח כניסה חדש', aside: openReportPanel })} />
+      <Route path="/reports/r-08/exit" element={page(<ExitReportPage />, { back: '/dashboard', context: 'הרצל 48, דירה 7', width: 'wide' })} />
       <Route path="/reports/:id/room" element={page(<ReportRoomPage />, { back: true, context: 'דוח מצב כניסה', aside: reportPanel })} />
       <Route path="/reports/:id" element={page(<ReportSummaryPage />, { back: true, context: 'ביאליק 12, דירה 4', aside: reportPanel })} />
       <Route path="/reports/:id/locked" element={page(<ReportLockedPage />, { back: '/reports/r-12', aside: reportPanel })} />
